@@ -890,7 +890,7 @@ export default async function AssetDetailPage({
                         </div>
                       ))}
                     </div>
-                  ) : session ? (
+                  ) : session?.id ? (
                     <div className="text-yellow-600 text-xs">
                       Legacy link via asset.event_session_id:{" "}
                       <Link href={`/sessions/${session.id}`} className="text-blue-600 hover:underline">

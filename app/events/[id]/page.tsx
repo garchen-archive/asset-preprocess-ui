@@ -1011,6 +1011,23 @@ export default async function EventDetailPage({
             )}
           </div>
 
+          {/* Direct Event Assets */}
+          <div className="rounded-lg border p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold">Direct Event Assets ({directEventAssets.length})</h2>
+            </div>
+            {directEventAssets.length > 0 ? (
+              <>
+                <p className="text-xs text-muted-foreground mb-3">
+                  Assets assigned directly to this event (not via sessions)
+                </p>
+                <SortableAssetTable assets={directEventAssets} tableId="direct" />
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">No assets directly assigned to this event.</p>
+            )}
+          </div>
+
           {/* Assets from Sessions */}
           <div className="rounded-lg border p-6">
             <div className="flex items-center justify-between mb-4">
